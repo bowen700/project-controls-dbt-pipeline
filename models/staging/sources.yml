@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Untouched CSV loads. Every column is text.
+    database: PROJECT_CONTROLS
+    schema: RAW
+    tables:
+      - name: projects
+      - name: work_packages
+      - name: monthly_performance

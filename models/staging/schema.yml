@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_projects
+    description: Cleaned projects, one row per project.
+    columns:
+      - name: project_id
+        tests:
+          - unique
+          - not_null
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Active', 'Complete', 'On Hold']
+
+  - name: stg_work_packages
+    description: Cleaned work packages, one row per work package.
+    columns:
+      - name: wp_id
+        tests:
+          - unique
+          - not_null
+      - name: project_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_projects')
+                field: project_id
+
+  - name: stg_monthly_performance
+    description: Cleaned monthly PV, EV and AC, one row per work package per month.
+    columns:
+      - name: wp_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_work_packages')
+                field: wp_id
+      - name: report_month
+        tests:
+          - not_null
