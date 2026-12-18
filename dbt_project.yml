@@ -33,3 +33,6 @@ models:
   project_controls:
     staging:
       +materialized: view
+    marts:
+      +materialized: table
+      
