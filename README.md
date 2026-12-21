@@ -12,10 +12,10 @@ raw CSV loads (RAW schema) -> dbt staging models (typed, trimmed, deduplicated) 
 Snowflake, dbt Core, SQL, Git/GitHub
 
 ## Status
-- [x] Raw data loaded into Snowflake (projects, work packages, monthly performance)
-- [x] Staging models for all three sources
-- [x] 10 dbt tests: unique and not-null keys, relationships between tables, accepted values
-- [ ] Marts with CPI, SPI, cost and schedule variance, and EAC
+- [x] Marts: dimension tables and EVM fact tables (CPI, SPI, cost and schedule variance, EAC)
+- [x] 20 dbt tests: unique and not-null keys, relationships between tables, accepted values, and custom checks
+- [x] Missing source months filled forward and flagged
+- [x] dbt docs with lineage graph and a data dictionary
 - [ ] Streamlit in Snowflake dashboard
 
 ## Data quality issues handled
