@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: dim_project
+    description: one row per project, with its work package count and total budget (BAC).
+    columns:
+      - name: project_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_work_package
+    description: one row per work package, with its budget at completion (BAC)
+    columns:
+      - name: wp_id
+        tests:
+          - unique
+          - not_null
+  
+  - name: fct_monthly_performance
+    description: >
+      One row per work package per month. PV, EV, and AC are cumulative to date.
+      CPI = EV/AC, SPI = EV/PV, EAC = BAC/CPI. Ratios are null when the denominator is 0.
+      Missing source months are filled forward and flagged in is_gap_filled.
+    columns:
+      - name: wp_month_key
+        description: surrogate key, work package ID plus month.
+        tests:
+          - unique
+          - not_null
+      - name: wp_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_work_package')
+                field: wp_id
+      - name: CPI
+        description: Cost Performance Index (EV / AC). Below 1.0 means over budget.
+      - name: SPI
+        description: Schedule Performance Index (EV / PV). Below 1.0 means behind schedule.
+
+  - name: fct_project_monthly
+    description: project-level monthly rollup. Sums PV, EV, and AC first, then divides.
+    columns:
+      - name: project_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_project')
+                field: project_id
