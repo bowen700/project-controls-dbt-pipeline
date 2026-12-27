@@ -7,6 +7,7 @@ All data is synthetic. No real employer data is used.
 
 ## Data flow
 raw CSV loads (RAW schema) -> dbt staging models (typed, trimmed, deduplicated) -> dbt tests
+![Dashboard](dashboard.png)
 
 ## Stack
 Snowflake, dbt Core, SQL, Git/GitHub
@@ -16,7 +17,7 @@ Snowflake, dbt Core, SQL, Git/GitHub
 - [x] 20 dbt tests: unique and not-null keys, relationships between tables, accepted values, and custom checks
 - [x] Missing source months filled forward and flagged
 - [x] dbt docs with lineage graph and a data dictionary
-- [ ] Streamlit in Snowflake dashboard
+- [x] Streamlit in Snowflake dashboard
 
 ## Data quality issues handled
 Duplicate rows, a misspelled project name and a missing month were seeded into the data on
